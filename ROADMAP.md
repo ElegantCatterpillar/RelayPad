@@ -1,195 +1,151 @@
-# What's next for RelayPad
+# Roadmap
 
-**English** · [Español (México)](es/ROADMAP.md)
+The app-level overview used to assign work to a tool. One line per item. Detail lives in each
+feature's `odd/tasks/<feature>.md`; working rules live in [AGENTS.md](AGENTS.md). Older detail:
+[PROGRESS.md](docs/internal/PROGRESS.md) (per-item status) and [PLAN.md](docs/internal/PLAN.md) (phases).
 
-RelayPad's goal is simple: every Nintendo Switch controller, working with all of its features,
-on every device you play on. This page says where each controller and each platform stands
-today and what comes next. Priorities can change as we test on real hardware, and your
-[ideas](https://github.com/ElegantCatterpillar/RelayPad/issues) help decide the order.
+Last updated: 2026-12-08.
 
-Already out: the [changelog](CHANGELOG.md). Want to speed this up? [Support RelayPad](README.md#support-relaypad):
-it buys the controllers below and pays for Linux, macOS and RelayPad's own driver.
+## Done (on `main` or on `feat/switch1-pro-quick-pairing`)
 
-✅ works · 🧪 built, being tested on hardware · 🔜 next up · ⬜ planned · 🔍 being studied ·
-❌ the platform does not allow it · — the controller has no such hardware
+- Switch 2 Pro Controller over Bluetooth LE and USB, with USB/BLE handoff, rumble and calibration.
+- Output as Xbox 360 or DualShock 4 through ViGEmBus; HidHide hides the real controller.
+- Profiles (`.repad`): deadzones, curves, remap, turbo, macros, gyro aim/mouse, player LEDs.
+- Stick calibration stored per controller serial.
+- Switch 2 Joy-Con, single and joined pair, over BLE. Code is done; the user's hardware check
+  of the pair is still owed ([odd/tasks/joycon2-pair.md](odd/tasks/joycon2-pair.md), T7).
+- One `ControllerSession` port drives Bluetooth and USB alike.
+- Claim the USB cable right after plug-in; notify when Steam or another app holds it.
+- Tray app: status, controller detail, settings, tray popup, notifications, start with Windows.
+- Drivers page manages HidHide and ViGEmBus.
+- Status panel: nickname, diagnose window, identify blink, live stick values.
+- Bluetooth adapter retry when it is not ready after sign-in (PR #1).
+- Power level sampling over Bluetooth (PR #2).
+- Logs split into rotated `events`, `power` and `errors` channels (PR #4).
+- Local opt-in telemetry reports into a rotated outbox (PR #5) and first-run consent (PR #6).
+- Activity log shows each log channel's history in its own tab (PR #8).
+- Multi-controller: up to four controllers (one per player, down from eight in 1.0), each with
+  its own virtual pad and stable slot
+  ([odd/tasks/multi-controller.md](odd/tasks/multi-controller.md)).
+- Switch 1 Pro Controller over USB and Bluetooth (crates `switch1-protocol`, `switch1-hid`),
+  activity log tagged and filtered per controller. Pending items below
+  ([odd/tasks/switch1-pro.md](odd/tasks/switch1-pro.md)).
+- Switch 1 Pro quick pairing: the status view opens Windows Bluetooth "Add device"
+  (`ms-settings:bluetooth`) and shows the sync-button steps, until in-app pairing (T7).
+- Player position: the status view moves a controller to a free player or swaps it with the
+  one there (players past the four Xbox users become a DualShock 4).
+- Unknown model: a neutral "Unknown" label until device info arrives.
+- Switch 1 Pro hardware, user 2026-10-06: HidHide hides it, status data reads well, and it
+  plays together with the Switch 2 Pro. Paired from the app the same day.
+- Switch 1 Pro pairs to this PC's Bluetooth from the USB cable, with no sync button, and Forget
+  removes it from Windows; tray notices while it pairs. User check 2026-12-04
+  ([odd/tasks/switch1-usb-bluetooth-pairing.md](odd/tasks/switch1-usb-bluetooth-pairing.md)).
+- Windows check before 1.0, user 2026-12-04/05: Pro Controller over USB; with HidHide on, Steam
+  sees only the virtual Xbox 360 pad; Forget's confirm dialog cancels cleanly; Joy-Con 2 pair,
+  join with ZL+ZR, separate and play alone with SL+SR, disconnect and reconnect.
+- Friends build **0.2.0**: public releases-only repo `ElegantCatterpillar/RelayPad`,
+  signed NSIS + updater feed + Actions on `v*` tags
+  ([odd/tasks/relaypad-releases.md](odd/tasks/relaypad-releases.md)).
+- Controller editor: named profiles per controller type, redesigned profile menu, header
+  picker, interactive stick deadzones with response curve preview, per-stick inversion, compact
+  buttons layout with physical preview, output layout and draft rumble preview. Committed
+  2026-11-02; visual, keyboard and hardware checks are still owed by the user (each feature's
+  task document under `odd/tasks/`).
+- Durable controller identity on saved activity events.
+- CI: the checks run on pull requests into `main` and on `main`, and a release needs them.
+- Waiting screen: per-controller pairing steps and Joy-Con 2 cards.
+- 2D art: Switch 1 Pro in the app; Joy-Con 2 and Joy-Con 1 sets accepted 2026-10-08; Joy-Con 2
+  pair views in the app. The Joy-Con 1 set stays in `design/2d/joycon1/` until its input exists.
+- Battery curves per model, fitted to measured discharges: Switch 2 Pro, Joy-Con 2 and Switch 1
+  Pro ([odd/tasks/battery-curves.md](odd/tasks/battery-curves.md)).
+- New RelayPad app icons and logo.
+- Switch 1 Pro NFC tab (read-only: tag, UID, type, amiibo ID), with continuous reading
+  and amiibo names (PR #13). Read on hardware 2026-11-06; the other link (USB or Bluetooth) is
+  still owed ([odd/tasks/switch1-nfc.md](odd/tasks/switch1-nfc.md), T5).
+- NFC view opened from the main screen (read and write a text or a read amiibo ID onto a blank
+  NTAG); the NFC tab leaves the profile ([odd/tasks/nfc-window.md](odd/tasks/nfc-window.md)).
+- Amiibo backup and restore in the NFC view (the user's own keys file), with its public guide
+  in `docs/public/amiibo-backup.md` ([odd/tasks/amiibo-backup.md](odd/tasks/amiibo-backup.md)).
+- Switch 2 NFC (PRs #20, #21): the Pro Controller reads, writes text, backs up, writes and
+  seals amiibo over Bluetooth and USB, seen working on hardware. The right Joy-Con 2 does the
+  same over Bluetooth, seen working in the app as part of a joined pair (the amiibo write of
+  L29). The left Joy-Con 2 has no reader (probe: every NFC command refused)
+  ([odd/tasks/switch2-nfc.md](odd/tasks/switch2-nfc.md)).
+- Website user guide (`/guide/`, `/es/guide/`): install, setup, every controller, players,
+  profiles, NFC, tray, settings, updates, troubleshooting, logs and reports, privacy and
+  uninstall; three more FAQ entries on the landing page
+  ([odd/tasks/site-guide.md](odd/tasks/site-guide.md)).
+- Release 0.3.0 (2026-11-19): NFC writing and amiibo on every NFC controller and the Joy-Con 2
+  pair confirmed on hardware by the user.
+- Linux version (AppImage, Ubuntu 22.04 or newer): every controller, virtual Xbox 360 pad
+  through `uinput`, controllers hidden from games, tray and notifications, Bluetooth setup.
+  Checked by the user on Ubuntu 26.04 on 2026-12-07 (PR #37,
+  [odd/tasks/release-1-0.md](odd/tasks/release-1-0.md), T3).
+- Three-step setup wizard (Preparation, Usage data, Controllers) on Windows and Linux.
+- Control API: the tray app serves a local API; the `relaypad` CLI, the `relaypad mcp` server
+  and the `relaypad` skill drive it, and irreversible actions wait for Allow in the app (PR #38,
+  [odd/tasks/control-api.md](odd/tasks/control-api.md)).
+- 1.0.0 changelog (EN, ES), website for Windows and Linux, and promo videos: seven clips in
+  Spanish and English, 16:9 and vertical, kept outside the repository
+  ([odd/tasks/release-1-0.md](odd/tasks/release-1-0.md)).
 
-## Platforms
+## In progress
 
-| Platform | Status | What to expect |
-|---|---|---|
-| Windows 10 and 11 | ✅ Available | Games see an Xbox 360 or DualShock 4 controller. |
-| Linux | 🔜 Next | The same controllers, shown to games as a standard gamepad. |
-| macOS | ⬜ Planned, after Linux | Needs a permission from Apple that we still have to obtain. |
-| Android | ⬜ Planned, later | An app that connects Switch 2 controllers, which Android cannot pair on its own, and offers them to your games. It will need Shizuku, a free helper app; no root. |
-| iOS and iPadOS | ⬜ Planned, as a companion app | iOS does not let an app offer a controller to other games, so RelayPad cannot make your games see the controller there. The app will look after your Switch 2 controllers instead. |
+- Release 1.0.0: PR #37 and PR #38 merged into `main` (2026-12-08); the `v1.0.0` tag, the
+  release and the public sync are the user's. Then upload the new videos and point the website video at them
+  ([odd/tasks/release-1-0.md](odd/tasks/release-1-0.md), T6).
 
-### What each platform will cover
+## Next (planned)
 
-| Feature | Windows | Linux | macOS | Android | iOS and iPadOS |
-|---|---|---|---|---|---|
-| Play your games with the controller | ✅ | ⬜ | ⬜ | ⬜ | ❌ |
-| Motion and rumble in games | ✅ | ⬜ | ⬜ | ⬜ | ❌ |
-| Profiles: remapping, turbo, macros, stick curves, gyro aim | ✅ | ⬜ | ⬜ | ⬜ | ❌ |
-| Several players at once, each with a controller | ✅ | ⬜ | ⬜ | ⬜ | ❌ |
-| Connect over Bluetooth | ✅ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Connect with a USB cable | ✅ | ⬜ | ⬜ | 🔍 | ❌ iPhone · 🔍 iPad |
-| Status and battery level | ✅ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Test buttons, sticks and motion | ✅ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Stick calibration | ✅ | ⬜ | ⬜ | ⬜ | 🔍 |
-| Player LEDs | ✅ | ⬜ | ⬜ | ⬜ | ⬜ |
-| NFC: read amiibo with the controller | ✅ | ⬜ | ⬜ | ⬜ | 🔍 |
+- macOS through CoreHID, pending the Apple entitlement (PLAN phase 7).
+- DualShock 4 output on Linux (today a DualShock 4 profile gets an Xbox 360 pad there).
+- Public packaging polish: product **website** from `docs/public-readme.md`, optional
+  Authenticode so SmartScreen stops warning. Source repo name/visibility stays a separate
+  decision. Done: **freeware** `LICENSE`, `THIRD_PARTY_LICENSES` (cargo-about) + About credits.
+- Battery level flapping: the percent is already smoothed. Check on hardware whether the level
+  still flaps, and debounce it if it does.
+- Switch 1 Joy-Con, single and pair, over Bluetooth Classic (controller roadmap #4). Today
+  `crates/switch1-hid` only enumerates the Pro (PID 0x2009); Joy-Con L/R are 0x2006/0x2007.
+  They share the Pro's battery byte and 0x50 voltage subcommand, so a discharge capture for
+  their own battery curve comes with this item.
 
-### What the iOS and iPadOS app will and will not do
+## Ideas / backlog
 
-The ❌ marks are limits of the system, not of RelayPad: only Apple decides which controllers
-games can see.
+- Bluetooth report interval with two controllers. On connect the Switch 2 Pro asks Windows for
+  its shortest interval (about 15 ms). The shown gap has still sat near 30 ms, and that
+  controller has reached 60 ms; on USB it stays at 4 ms. The Switch 1 Pro's own USB rate is
+  about 15 ms. Later, check whether the activity log and the other event traffic keep the
+  report path slow, besides the radio.
+- Switch 1 Pro in-app pairing (WinRT, sync button) only if opening Windows Bluetooth settings
+  from the app is not enough. The user paired from the app on 2026-10-06.
+- Hardware checks still owed: HidHide on Switch 2 controllers, DualShock 4, gyro axis signs,
+  player LEDs off switch,
+  calibration capture, auto-pair over USB, tray / notifications / autostart.
+- Report 0x09 research: decode the bit-packed motion data.
+- Controller sounds: let the user pick and play the built-in vibration samples of the Switch 2
+  Pro (command 0x0A/0x02 over USB; samples 1-16 answer and several are audible, mapping each
+  number to its sound is still owed), later custom sounds through HD rumble.
+- Low-battery notice as a custom card instead of the native Windows one (user decision). The
+  tray tooltip is already a custom card.
+- Status follow-ups: tray icon states, a switch for the Bluetooth scan, and a notice about what
+  a good Bluetooth adapter needs ([odd/tasks/status-followups.md](odd/tasks/status-followups.md)).
+- Final 3D controller model and its license (user decision). The 3D work lives on branch `3d`;
+  its meshes are kept outside git.
+- Project name before a wider public launch (license: freeware, see `LICENSE`).
+- ViGEmBus is archived: evaluate a successor driver behind the output adapter.
+- Android app (planned, later). Android cannot pair Switch 2 controllers itself (custom BLE
+  GATT, not HID), but an app can: reuse `core` and `switch2-protocol`, a btleplug Android BLE
+  adapter, and an output adapter that publishes system-wide virtual gamepads through Shizuku
+  (wireless debugging or ADB, no root). Reference: github.com/JoeGeC/joycon2android. Switch 1
+  controllers already pair natively on Android. iOS stays out: a third-party app cannot expose
+  a controller to other apps, so it could only be an in-app tool (status, battery).
 
-**It will**, with Switch 2 controllers over Bluetooth:
+## How to pick up an item
 
-- show each controller's status and battery level;
-- let you test buttons, sticks and motion;
-- set the player LEDs.
-
-**It will not:**
-
-- make your games see the controller, so there are no profiles, motion or rumble in games,
-  and no players;
-- connect a controller with a USB cable on an iPhone;
-- add anything to Switch 1 controllers. iOS already connects them to your games on its own,
-  and it gives apps no direct line to them, so features like NFC stay out of reach.
-
-**Still being studied:** the USB cable on an iPad, reading amiibo with Switch 2 controllers on
-iOS and iPadOS, and stick calibration.
-
-The Windows column says what the app does today; which controller has each feature is listed
-below. Other platforms will get their own detail as they arrive.
-
-## Switch 2 controllers
-
-### Switch 2 Pro Controller
-
-| Feature | Status | Notes |
-|---|---|---|
-| Bluetooth | ✅ | |
-| USB cable | ✅ | |
-| Pair over Bluetooth by plugging in the cable | 🧪 | |
-| Switch between cable and Bluetooth while playing | ✅ | The game never loses the controller. |
-| Buttons, sticks and triggers | ✅ | Including GL, GR and C. |
-| Motion (gyro and accelerometer) | ✅ | |
-| HD rumble | ✅ | |
-| Player LEDs | ✅ | |
-| Battery level | ✅ | |
-| Hide the real controller from games (HidHide) | 🧪 | |
-| NFC: read amiibo and tags | ✅ | Over Bluetooth and USB, with the character's name. |
-| NFC: write a text on a blank tag | ✅ | |
-| NFC: back up an amiibo you own and write it on a blank tag | ✅ | With your own keys file. See [Back up your amiibo](amiibo-backup.md). |
-
-### Joy-Con 2, (L) or (R) on its own
-
-| Feature | Status | Notes |
-|---|---|---|
-| Bluetooth | ✅ | |
-| USB cable | — | Joy-Con 2 have no USB port. |
-| Buttons and stick | ✅ | Held sideways, as a small controller. |
-| Motion (gyro and accelerometer) | ✅ | |
-| Rumble | ✅ | |
-| Player LEDs | ✅ | |
-| Battery level | ✅ | |
-| Hide the real controller from games (HidHide) | 🧪 | |
-| Mouse mode | ⬜ | |
-| NFC: read amiibo and tags | ✅ | Right Joy-Con only; the left one has no reader. Hold the tag over the right stick. |
-| NFC: write a text on a blank tag | ✅ | Right Joy-Con only. |
-| NFC: back up an amiibo you own and write it on a blank tag | ✅ | Right Joy-Con only, with your own keys file. |
-
-### Joy-Con 2 pair, (L) and (R) as one controller
-
-| Feature | Status | Notes |
-|---|---|---|
-| Both halves as one controller | ✅ | Hold ZL and ZR together. The pair ends when either half disconnects. |
-| Buttons and both sticks | ✅ | |
-| Motion (gyro and accelerometer) | ✅ | |
-| Rumble | ✅ | |
-| Player LEDs | ✅ | |
-| Battery level of each half | ✅ | |
-| Hide the real controllers from games (HidHide) | 🧪 | |
-| Mouse mode | ⬜ | |
-| NFC: read, write and back up amiibo | ✅ | With the right Joy-Con of the pair. |
-
-### Nintendo GameCube Controller (Nintendo Switch Online)
-
-| Feature | Status | Notes |
-|---|---|---|
-| Full support | ⬜ | Not started. |
-
-## Switch 1 controllers
-
-### Switch Pro Controller
-
-| Feature | Status | Notes |
-|---|---|---|
-| Bluetooth | ✅ | Paired from Windows Bluetooth settings, opened from the app. |
-| USB cable | ✅ | |
-| Buttons, sticks and triggers | ✅ | |
-| Motion (gyro and accelerometer) | ✅ | |
-| HD rumble | ✅ | |
-| Player LEDs | ✅ | |
-| Battery level | ✅ | |
-| Hide the real controller from games (HidHide) | ✅ | |
-| NFC: read amiibo and tags | ✅ | With the character's name. |
-| NFC: write a text or an amiibo ID on a blank tag | ✅ | The tag is not an amiibo for a Switch or a game. |
-| NFC: back up an amiibo you own and write it on a blank tag | ✅ | Bluetooth only, with your own keys file. See [Back up your amiibo](amiibo-backup.md). |
-
-### Joy-Con, (L) or (R) on its own
-
-| Feature | Status | Notes |
-|---|---|---|
-| Bluetooth, buttons and stick held sideways | 🔜 | The next controller we add. |
-| Battery level | 🔜 | |
-| Motion, rumble and player LEDs | ⬜ | |
-| NFC: read amiibo | ⬜ | Right Joy-Con only. |
-
-### Joy-Con pair, (L) and (R) as one controller
-
-| Feature | Status | Notes |
-|---|---|---|
-| Both halves as one controller | ⬜ | After each Joy-Con works on its own. |
-
-### NES Joy-Con (Nintendo Switch Online)
-
-| Feature | Status | Notes |
-|---|---|---|
-| Bluetooth and buttons | 🔜 | Arrives with the Joy-Con. |
-
-### SNES Controller (Nintendo Switch Online)
-
-| Feature | Status | Notes |
-|---|---|---|
-| Full support | ⬜ | Not started. |
-
-### Nintendo 64 Controller (Nintendo Switch Online)
-
-| Feature | Status | Notes |
-|---|---|---|
-| Full support | ⬜ | Not started. |
-
-### SEGA Genesis Control Pad (Nintendo Switch Online)
-
-| Feature | Status | Notes |
-|---|---|---|
-| Full support | ⬜ | Not started. |
-
-## App
-
-| Feature | Status | Notes |
-|---|---|---|
-| Signed installer | 🔜 | So Windows stops warning about it. Updates are already signed. |
-| Tray icon per controller | 🔜 | |
-| Tips for the best Bluetooth connection | 🔜 | |
-| Low-battery notice | 🔜 | Before your controller dies mid-game. |
-| DirectInput and GameInput output | ⬜ | Next to Xbox 360 and DualShock 4. |
-| 3D controller view | ⬜ | |
-
-## Have an idea?
-
-[Open an issue](https://github.com/ElegantCatterpillar/RelayPad/issues) with your controller,
-what you want it to do, the game you play and the device you play on.
+1. Read [AGENTS.md](AGENTS.md) and this item's task document, if any.
+2. Work in the main checkout, on the branch the user has checked out. No worktrees.
+3. Never pick an item another row of [odd/claims.md](odd/claims.md) already holds. Claim yours
+   there (task, files or folders, time) before the first edit.
+4. Substantial work: create or update `odd/tasks/<feature>.md` before the first source edit.
+5. When done, commit only your paths, remove your claim, and update the item's line here and in
+   the task document; the human pushes and merges.

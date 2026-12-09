@@ -57,8 +57,10 @@ Nintendo.
   sacarlo, y RelayPad no ayuda con ese paso.
 - Es un solo archivo de 160 bytes con las dos claves.
 
-Sin el archivo de claves puedes hacer copias y ver qué amiibo contiene una copia. Solo lo
-necesitas para grabar una copia en una etiqueta.
+Sin el archivo de claves puedes hacer copias y ver qué amiibo contiene una copia. Lo necesitas
+para grabar una copia que la consola acepte. Sin él, RelayPad igual puede grabar una copia en una
+etiqueta tal cual, para pruebas: la etiqueta no se sella y se puede volver a grabar, pero la
+consola no la aceptará como amiibo.
 
 Para cargarlo, presiona **Escribir** en la vista NFC, elige el amiibo y en el paso 2 presiona
 **Cargar archivo de claves…**. Con **Guardar una copia en esta PC** activado lo cargas una sola

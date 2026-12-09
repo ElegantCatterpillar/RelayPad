@@ -54,8 +54,10 @@ to sign it again for that tag, and that takes two keys that belong to Nintendo.
   it out, and RelayPad does not help with that step.
 - It is one file of 160 bytes holding both keys.
 
-Without the keys file you can still make backups and see which amiibo a backup holds. You only
-need it to write a backup on a tag.
+Without the keys file you can still make backups and see which amiibo a backup holds. You need
+it to write a backup that a console accepts. Without it, RelayPad can still write a backup on a
+tag exactly as it is, for tests: the tag is not sealed and can be written again, but a console
+will not accept it as an amiibo.
 
 To load it, press **Write** in the NFC view, choose the amiibo, and in step 2 press
 **Load keys file…**. With **Keep a copy on this PC** on, you load it only once: the copy stays

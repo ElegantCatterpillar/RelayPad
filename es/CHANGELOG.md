@@ -14,6 +14,125 @@ menor puede cambiar el comportamiento).
 La sección de cada versión también es el texto de su versión en GitHub, así que está escrita
 para jugadores, no para desarrolladores.
 
+## [1.0.0] - 2026-12-05
+
+La versión de Linux. RelayPad ya funciona en Linux además de Windows, con los mismos controles y
+la misma ventana. La configuración inicial es un asistente corto de tres pasos, un Control Pro de
+Switch se empareja solo con tu PC desde su cable USB, y la línea de comandos `relaypad` y los
+asistentes de IA pueden revisar y manejar la app mientras juegas.
+
+### Agregado
+
+#### Linux
+
+- **RelayPad para Linux,** como AppImage para PC de 64 bits con Ubuntu 22.04 o más nuevo, u otra
+  distribución de la misma época. Se actualiza solo, igual que la versión de Windows. Probado en
+  Ubuntu 26.04 con GNOME.
+- **Funcionan todos los controles:** Control Pro de Switch 2 por USB y Bluetooth, Joy-Con 2 solos
+  o unidos, y Control Pro de Switch por USB y Bluetooth. Los juegos ven un control virtual de
+  Xbox 360. La salida DualShock 4 sigue siendo solo de Windows por ahora; un perfil con
+  DualShock 4 recibe un control de Xbox 360 en Linux.
+- **Sin root para jugar:** la primera vez te pide tu contraseña una sola vez para que RelayPad
+  llegue a los controles y cree controles virtuales. Después la app corre con tu usuario.
+- **Los juegos solo ven el control virtual:** RelayPad oculta los controles reales a los juegos,
+  a Steam y a SDL, lo que en Windows hace HidHide, para que ningún botón se lea dos veces.
+- **Ayuda con el Bluetooth:** la configuración enciende el Bluetooth si está bloqueado y aplica
+  un ajuste de BlueZ que necesitan los controles de Switch 2, con una barra de progreso mientras
+  trabaja.
+- **Conexión Bluetooth rápida** para los controles de Switch 2, sin la larga espera que agrega
+  BlueZ mientras lee los servicios del control.
+- **Como en casa en el escritorio:** un ícono en la bandeja con el mismo menú que en Windows,
+  notificaciones con el nombre y el ícono de RelayPad, una barra de título que sigue el tema de
+  la app, y enlaces, carpetas, diálogos de archivos y ajustes de Bluetooth que se abren en las
+  apps de tu escritorio.
+- **Cualquier jugador para cualquier control:** Linux no numera los controles de Xbox, así que
+  puedes mover un control a cualquiera de los cuatro jugadores.
+- **Vibración** de los juegos en el Control Pro de Switch 2 por USB.
+
+#### Configuración inicial
+
+- **Un asistente de tres pasos:** Preparación, Datos de uso y Controles, en Windows y en Linux.
+  Los drivers (Windows) o el acceso y el Bluetooth (Linux) se instalan con una barra de progreso,
+  y el último paso muestra cómo conectar cada control.
+- **El ejemplo de datos de uso** se abre en un diálogo, para que el paso quepa en la pantalla.
+- En Linux, la configuración distingue entre un módulo de controles virtuales que falta y un
+  permiso que falta, y dice qué hacer en cada caso.
+
+#### El Control Pro de Switch se empareja desde el cable
+
+- **Conéctalo una vez y se empareja solo:** un Control Pro de Switch conectado por USB queda
+  emparejado con el Bluetooth de esta PC, sin el botón de sincronización. Desconéctalo y presiona
+  un botón: vuelve por Bluetooth. En Windows, y en Linux cuando el controlador `hid-nintendo` del
+  kernel no está en uso; la mayoría de las distribuciones lo cargan, así que ahí se empareja desde
+  la configuración de Bluetooth.
+- **Avisos mientras se empareja:** RelayPad te avisa cuando empieza el emparejamiento (deja el
+  cable conectado), cuando termina (ya puedes quitar el cable) y si falla (mantén presionado el
+  botón de sincronización).
+- **Olvidar también lo quita de la lista Bluetooth del sistema,** y al conectarlo de nuevo se vuelve a emparejar.
+
+#### Línea de comandos y asistentes de IA
+
+- **Controla RelayPad desde otros programas:** mientras la app está abierta, los programas de tu
+  propio usuario pueden preguntar cómo están tus controles y cambiar lo que puedes cambiar en la
+  ventana. Nada es accesible desde la red.
+- **El comando `relaypad`** llega a cada acción de la ventana: estado, batería, registros,
+  perfiles, jugadores, unir y separar Joy-Con, vibración, lectura NFC, respaldos de amiibo,
+  ajustes y más, con salida `--json` para scripts y `relaypad watch` para ver los eventos en
+  vivo. Todavía no viene en el instalador; ver
+  [Controla RelayPad desde la línea de comandos](control.md).
+- **Los asistentes de IA** que hablan el Model Context Protocol (MCP), como Claude Code, reciben
+  los mismos comandos como herramientas con `relaypad mcp`, y pueden revisar tus controles y leer
+  los registros cuando algo falla.
+- **Tú permites lo que no se puede deshacer:** grabar una etiqueta, olvidar un control, borrar un
+  perfil, instalar drivers y acciones parecidas abren primero un diálogo en RelayPad. Dice quién
+  lo pide (la línea de comandos, un asistente de IA por su nombre u otro programa), qué quiere
+  hacer y qué pasa si lo permites. Nada se ejecuta hasta que presionas Permitir.
+
+#### Registro de actividad
+
+- **El registro de actividad es un panel dentro de la app,** junto a los controles.
+- **Copia** una fila, o todas las filas de la pestaña abierta, para pegarlas en un reporte de
+  error.
+- Las filas muestran el nombre completo del control, y el registro también anota las acciones de
+  la propia app: la búsqueda de Bluetooth encendida o apagada, y una actualización disponible.
+
+#### Otros
+
+- **Graba un respaldo de amiibo sin el archivo de claves,** tal como se leyó, para pruebas. La
+  etiqueta queda sin sellar y se puede volver a grabar, pero una consola no la acepta como
+  amiibo. Ver [Respalda tus amiibo](amiibo-backup.md).
+- El lugar de un jugador destella cuando su control se conecta o se desconecta.
+- Las vistas, paneles, diálogos y menús se abren y se cierran con una animación corta.
+- Un control que espera un jugador libre dice en su página cómo conseguir uno, y la pantalla
+  principal muestra todos los controles mientras ninguno tiene jugador.
+- Los reportes de diagnóstico opcionales indican el sistema operativo y su compilación.
+
+### Cambiado
+
+- **Un control que se va guarda su jugador durante 5 segundos,** así lo recupera si se reconecta
+  rápido. Después, un control nuevo puede tomarlo.
+- Los Joy-Con 2 unidos toman el jugador libre más bajo.
+- Un par de Joy-Con 2 unidos aparece como un solo control en el selector, y cada mitad muestra su
+  propia conexión y carga. Identificar hace vibrar las dos mitades.
+- Cuando Windows no puede cargar el driver de controles virtuales, RelayPad deja de reintentar
+  después de dos fallas y te pide reiniciar Windows, en lugar de recargar el driver en cada
+  intento.
+
+### Corregido
+
+- **La vibración de los Joy-Con 2:** los juegos ya pueden hacerlos vibrar.
+- Un control de Switch 2 al que le quitaste el cable se reconecta por Bluetooth de inmediato, en
+  lugar de tardar mucho.
+- Leer una etiqueta NFC con un Control Pro de Switch vuelve a funcionar cuando la primera lectura
+  se atora.
+- Un cable de Control Pro de Switch que no enviaba datos empieza a reportar en Linux, y el
+  control vuelve a Bluetooth cuando quitas el cable.
+- El texto blanco de los botones se lee bien sobre los colores de acento claros.
+- Los diálogos de confirmación ya no se vuelven lentos con cada clic.
+- Los dibujos de emparejamiento ya no parpadean cuando se cierra la guía.
+- Cuando el control que estabas viendo se va y otro espera, la pantalla principal muestra el
+  resumen en lugar de una página vacía.
+
 ## [0.3.0] - 2026-11-19
 
 La versión del editor y del NFC: perfiles con el nombre que tú les pones, NFC y amiibo en el

@@ -8,11 +8,11 @@
 <h3 align="center">Juega cualquier juego de PC con tu control de Nintendo Switch.</h3>
 
 <p align="center">
-  <a href="https://github.com/ElegantCatterpillar/RelayPad/releases/latest"><img src="https://img.shields.io/github/v/release/ElegantCatterpillar/RelayPad?label=Descargar%20para%20Windows&style=for-the-badge" alt="Descargar para Windows" /></a>
+  <a href="https://github.com/ElegantCatterpillar/RelayPad/releases/latest"><img src="https://img.shields.io/github/v/release/ElegantCatterpillar/RelayPad?label=Descargar%20para%20Windows%20y%20Linux&style=for-the-badge" alt="Descargar para Windows y Linux" /></a>
 </p>
 
 <p align="center">
-  Gratis · Windows 10 y 11 · Bluetooth o USB · Se actualiza solo<br />
+  Gratis · Windows 10 y 11 · Linux · Bluetooth o USB · Se actualiza solo<br />
   <a href="https://elegantcatterpillar.github.io/RelayPad/es/">Sitio web</a> · <a href="https://elegantcatterpillar.github.io/RelayPad/es/guide/">Guía de uso</a> · <a href="#apoya-a-relaypad">Apoyar</a> · <a href="../README.md">English</a> · <b>Español (México)</b>
 </p>
 
@@ -59,21 +59,25 @@ sin configurar cada juego, sin herramientas extra.
 **Lo que sigue:** los Joy-Con originales (L), (R) y los Joy-Con de NES. La
 [hoja de ruta](ROADMAP.md) tiene el resto de la familia Switch.
 
-**Otros sistemas:** hoy RelayPad funciona en Windows. Lo siguiente es una versión para Linux,
-y después macOS.
+**Otros sistemas:** RelayPad funciona en Windows y Linux. En Linux, los juegos ven un control
+de Xbox 360. macOS y Android están planeados; la [hoja de ruta](ROADMAP.md) tiene los detalles.
 
 ## Empieza en 3 pasos
 
-1. **Descarga** el instalador de la
-   [versión más reciente](https://github.com/ElegantCatterpillar/RelayPad/releases/latest) y
-   ejecútalo.
-2. **Instala ViGEmBus** cuando RelayPad te lo pida (un clic en **Ajustes → Controladores**).
+1. **Descarga** RelayPad de la
+   [versión más reciente](https://github.com/ElegantCatterpillar/RelayPad/releases/latest): el
+   instalador (`.exe`) para Windows o el `.AppImage` para Linux. En Linux, primero haz ejecutable
+   el AppImage (`chmod +x RelayPad_*.AppImage`, o **Permitir ejecutar** en sus Propiedades).
+2. **Sigue el asistente de configuración** la primera vez que abras RelayPad. En Windows instala
+   ViGEmBus y te ofrece HidHide. En Linux te pide tu contraseña una vez, para que RelayPad use
+   los controles sin ejecutarse como root, y deja listo el Bluetooth.
 3. **Conecta tu control** por USB o Bluetooth. La pantalla principal te muestra los pasos para
    tu modelo.
 
 Listo: abre tu juego y a jugar.
 
-**Necesitas:** Windows 10 u 11 (x64) y un adaptador Bluetooth o un cable USB.
+**Necesitas:** Windows 10 u 11 (x64), o un Linux de 64 bits igual o más nuevo que Ubuntu 22.04,
+y un adaptador Bluetooth o un cable USB.
 
 ## Preguntas
 
@@ -89,7 +93,8 @@ versión muestra el SHA-256 del instalador y un análisis de VirusTotal.
 
 **¿Qué juegos funcionan?**
 Cualquier juego compatible con un control de Xbox 360 o DualShock 4, que son casi todos los
-juegos de PC con soporte para control, en Steam o donde sea.
+juegos de PC con soporte para control, en Steam o donde sea. En Linux, los juegos ven un control
+de Xbox 360.
 
 **¿Necesito Bluetooth?**
 No siempre. El Control Pro de Switch 2 y el Control Pro de Switch funcionan con cable USB. Los
@@ -102,7 +107,8 @@ dos desde la app.
 **¿Los juegos verán dos controles?**
 Puede pasar. Instala el controlador opcional **HidHide** desde **Ajustes → Controladores** y
 los juegos solo verán el control de RelayPad (en los controles de Switch 2 todavía está en
-pruebas).
+pruebas). En Linux, activa **Ocultar el control real a los juegos** en **Ajustes →
+Controladores**: no hace falta otro controlador.
 
 **¿Envía mis datos a algún lado?**
 No. RelayPad puede guardar un reporte de diagnóstico en tu PC si lo permites en el primer
@@ -112,7 +118,9 @@ inicio. No se sube nada.
 Desde **Configuración → Aplicaciones → Aplicaciones instaladas** en Windows. El desinstalador
 quita la aplicación y sus accesos directos, vuelve a mostrar cualquier control que haya ocultado
 y también puede borrar sus ajustes, registros y perfiles. ViGEmBus y HidHide siguen instalados;
-quítalos antes desde **Ajustes → Controladores** en RelayPad si ya no los quieres.
+quítalos antes desde **Ajustes → Controladores** en RelayPad si ya no los quieres. En Linux,
+elige **Quitar** en el acceso a los controles de **Ajustes → Controladores** y luego borra el
+AppImage.
 
 ## Ayuda e ideas
 
@@ -122,7 +130,7 @@ aplicación abre un issue ya rellenado con los números de serie y las direccion
 ocultos.
 
 ¿Algo no funciona o quieres una función? [Abre un issue](https://github.com/ElegantCatterpillar/RelayPad/issues)
-y cuéntanos tu control, tu versión de Windows y si usas USB o Bluetooth.
+y cuéntanos tu control, tu versión de Windows o Linux y si usas USB o Bluetooth.
 
 Lo nuevo: [registro de cambios](CHANGELOG.md) · Lo que viene: [hoja de ruta](ROADMAP.md)
 
@@ -136,7 +144,7 @@ exactamente tres cosas:
   en RelayPad: los Joy-Con (L) y (R) solos o en pareja, los Joy-Con de NES, el control de
   GameCube de Nintendo Switch Online, y los controles de Super Nintendo, Nintendo 64 y SEGA
   Genesis.
-- **Linux y después macOS:** los mismos controles en más computadoras.
+- **macOS:** los mismos controles en más computadoras.
 - **Un controlador propio:** hoy los juegos ven el control a través de ViGEmBus y HidHide, dos
   controladores de otros proyectos, y ViGEmBus ya no tiene desarrollo. Un controlador propio de
   RelayPad quita esa dependencia.

@@ -11,6 +11,118 @@ change behavior).
 Each version's section is also the body of its GitHub release, so it is written for players,
 not for developers.
 
+## [1.0.0] - 2026-12-05
+
+The Linux release. RelayPad now runs on Linux as well as Windows, with the same controllers and
+the same window. Setup is a short three-step wizard, a Switch Pro Controller pairs itself to
+your PC from its USB cable, and the `relaypad` command line and AI assistants can check and
+drive the app while you play.
+
+### Added
+
+#### Linux
+
+- **RelayPad for Linux,** as an AppImage for 64-bit PCs with Ubuntu 22.04 or newer, or another
+  distribution of the same age. It updates itself like the Windows version. Seen working on
+  Ubuntu 26.04 with GNOME.
+- **Every controller works:** Switch 2 Pro Controller over USB and Bluetooth, Joy-Con 2 alone or
+  joined, and Switch Pro Controller over USB and Bluetooth. Games see a virtual Xbox 360 pad.
+  DualShock 4 output stays on Windows for now; a profile set to DualShock 4 gets an Xbox 360
+  pad on Linux.
+- **No root to play:** the first run asks once for your password to let RelayPad reach the
+  controllers and create virtual pads. After that the app runs as you.
+- **Games see only the virtual pad:** RelayPad hides the real controllers from games, Steam and
+  SDL, the job HidHide does on Windows, so no press is read twice.
+- **Bluetooth help:** setup turns Bluetooth on if it is blocked and applies a BlueZ setting the
+  Switch 2 controllers need, with a progress bar while it works.
+- **Fast Bluetooth connection** for the Switch 2 controllers, without the long wait BlueZ adds
+  while it reads the controller's services.
+- **At home on the desktop:** a tray icon with the same menu as on Windows, notifications under
+  RelayPad's name and icon, a title bar that follows the app theme, and links, folders, file
+  dialogs and Bluetooth settings that open in your desktop's own apps.
+- **Any player for any controller:** Linux numbers no Xbox pads, so you can move a controller
+  to any of the four players.
+- **Rumble** from games on the Switch 2 Pro Controller over USB.
+
+#### Setup
+
+- **A three-step setup wizard:** Preparation, Usage data and Controllers, on Windows and Linux.
+  Drivers (Windows) or access and Bluetooth (Linux) install with a progress bar, and the last
+  step shows how to connect each controller.
+- **The usage-data example** opens in a dialog, so the step fits on screen.
+- On Linux, setup tells a missing virtual-pad module apart from a missing permission and says
+  what to do for each.
+
+#### Switch Pro Controller pairs from the cable
+
+- **Plug it in once and it pairs itself:** a Switch Pro Controller plugged in over USB is
+  paired to this PC's Bluetooth, with no sync button. Unplug it and press a button: it comes
+  back over Bluetooth. On Windows, and on Linux when the kernel's `hid-nintendo` driver is not
+  in use; most distributions load it, so there you pair it from the Bluetooth settings.
+- **Notices while it pairs:** RelayPad tells you when the pairing starts (keep the cable
+  plugged in), when it is done (the cable can come out) and if it fails (hold the sync button
+  instead).
+- **Forget removes it from the system's Bluetooth list too,** and plugging it in again pairs it again.
+
+#### Command line and AI assistants
+
+- **Control RelayPad from other programs:** while the app runs, programs under your own user
+  can ask how your controllers are doing and change what you can change in the window. Nothing
+  is reachable from the network.
+- **The `relaypad` command** reaches every action of the window: status, battery, logs,
+  profiles, players, Joy-Con join and separate, rumble, NFC reading, amiibo backups, settings
+  and more, with `--json` output for scripts and `relaypad watch` for live events. It is not in
+  the installer yet; see [Control RelayPad from the command line](control.md).
+- **AI assistants** that speak the Model Context Protocol (MCP), like Claude Code, get the same
+  commands as tools with `relaypad mcp`, and can check your controllers and read the logs when
+  something goes wrong.
+- **You allow what cannot be undone:** writing a tag, forgetting a controller, deleting a
+  profile, installing drivers and similar actions open a dialog in RelayPad first. It says who
+  asks (the command line, an AI assistant by name, or another program), what it wants to do and
+  what happens if you allow it. Nothing runs until you press Allow.
+
+#### Activity log
+
+- **The activity log is a panel inside the app,** next to the controllers.
+- **Copy** one row, or every row of the open tab, to paste into a bug report.
+- Rows show the whole controller name, and the log also records the app's own actions:
+  Bluetooth listening on or off, and an available update.
+
+#### Other
+
+- **Write an amiibo backup without the keys file,** exactly as it was read, for tests. The tag
+  stays unsealed and can be written again, but a console will not accept it as an amiibo. See
+  [Back up your amiibo](amiibo-backup.md).
+- A player slot flashes when its controller connects or disconnects.
+- Views, panels, dialogs and menus open and close with a short animation.
+- A controller waiting for a free player says on its page how to get one, and the main screen
+  shows every controller while none has a player yet.
+- Optional diagnostic reports name the operating system and its build.
+
+### Changed
+
+- **A controller that leaves keeps its player for 5 seconds,** so a quick reconnect gets it
+  back. After that, a newly connected controller can take it.
+- Joined Joy-Con 2 take the lowest free player.
+- A joined Joy-Con 2 pair shows as one controller in the controller picker, and each half shows
+  its own link and charge. Identify buzzes both halves.
+- When Windows cannot load the virtual pad driver, RelayPad stops retrying after two failures
+  and asks you to restart Windows, instead of reloading the driver on every try.
+
+### Fixed
+
+- **The Joy-Con 2 rumble:** games can make them vibrate.
+- A Switch 2 controller whose cable was pulled reconnects over Bluetooth right away, instead of
+  after a long wait.
+- Reading an NFC tag with a Switch Pro Controller works again when the first read stalls.
+- A silent Switch Pro Controller cable starts reporting on Linux, and the controller goes back
+  to Bluetooth after the cable comes out.
+- White button text stays readable on the light accent colors.
+- The confirm dialogs no longer slow down with every click.
+- Pairing drawings no longer flash when the guide closes.
+- When the controller you were looking at leaves and another one waits, the main screen shows
+  the overview instead of an empty page.
+
 ## [0.3.0] - 2026-11-19
 
 The editor and NFC release: profiles you name yourself, NFC and amiibo on the Switch 2 Pro

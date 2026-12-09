@@ -8,11 +8,11 @@
 <h3 align="center">Play any PC game with your Nintendo Switch controller.</h3>
 
 <p align="center">
-  <a href="https://github.com/ElegantCatterpillar/RelayPad/releases/latest"><img src="https://img.shields.io/github/v/release/ElegantCatterpillar/RelayPad?label=Download%20for%20Windows&style=for-the-badge" alt="Download for Windows" /></a>
+  <a href="https://github.com/ElegantCatterpillar/RelayPad/releases/latest"><img src="https://img.shields.io/github/v/release/ElegantCatterpillar/RelayPad?label=Download%20for%20Windows%20and%20Linux&style=for-the-badge" alt="Download for Windows and Linux" /></a>
 </p>
 
 <p align="center">
-  Free · Windows 10 and 11 · Bluetooth or USB · Updates itself<br />
+  Free · Windows 10 and 11 · Linux · Bluetooth or USB · Updates itself<br />
   <a href="https://elegantcatterpillar.github.io/RelayPad/">Website</a> · <a href="https://elegantcatterpillar.github.io/RelayPad/guide/">User guide</a> · <a href="#support-relaypad">Support</a> · <b>English</b> · <a href="es/README.md">Español (México)</a>
 </p>
 
@@ -58,20 +58,26 @@ setup, no extra tools.
 **Coming next:** the original Joy-Con (L), (R) and NES Joy-Con. The
 [roadmap](ROADMAP.md) has the rest of the Switch family.
 
-**Other systems:** RelayPad runs on Windows today. A Linux version comes next, then macOS.
+**Other systems:** RelayPad runs on Windows and Linux. On Linux, games see an Xbox 360
+controller. macOS and Android are planned; the [roadmap](ROADMAP.md) has the details.
 
 ## Get started in 3 steps
 
-1. **Download** the installer from the
-   [latest release](https://github.com/ElegantCatterpillar/RelayPad/releases/latest) and run it.
-2. **Install ViGEmBus** when RelayPad asks for it (one click in **Settings → Drivers**).
+1. **Download** RelayPad from the
+   [latest release](https://github.com/ElegantCatterpillar/RelayPad/releases/latest): the
+   installer (`.exe`) for Windows or the `.AppImage` for Linux. On Linux, make the AppImage
+   executable first (`chmod +x RelayPad_*.AppImage`, or **Allow executing** in its Properties).
+2. **Follow the setup wizard** the first time RelayPad opens. On Windows it installs ViGEmBus
+   and offers HidHide. On Linux it asks once for your password, so RelayPad can use the
+   controllers without running as root, and gets Bluetooth ready.
 3. **Connect your controller** over USB or Bluetooth. The main screen shows the steps for your
    model.
 
 That's it: open your game and play. The [user guide](https://elegantcatterpillar.github.io/RelayPad/guide/) covers every
 controller, profiles, amiibo and troubleshooting.
 
-**You need:** Windows 10 or 11 (x64) and a Bluetooth adapter or a USB cable.
+**You need:** Windows 10 or 11 (x64), or a 64-bit Linux as new as Ubuntu 22.04, and a
+Bluetooth adapter or a USB cable.
 
 ## Questions
 
@@ -86,7 +92,7 @@ VirusTotal scan.
 
 **Which games work?**
 Any game that supports an Xbox 360 or DualShock 4 controller, which covers almost every PC game
-with gamepad support, on Steam or anywhere else.
+with gamepad support, on Steam or anywhere else. On Linux, games see an Xbox 360 controller.
 
 **Do I need Bluetooth?**
 Not always. The Switch 2 Pro Controller and the Switch Pro Controller work over a USB cable.
@@ -98,7 +104,9 @@ two of them from the app.
 
 **Will games see two controllers?**
 They can. Install the optional **HidHide** driver from **Settings → Drivers** and games only
-see the RelayPad controller (on Switch 2 controllers this is still being tested).
+see the RelayPad controller (on Switch 2 controllers this is still being tested). On Linux,
+turn on **Hide the real controller from games** in **Settings → Drivers**: no extra driver
+needed.
 
 **Does it send my data anywhere?**
 No. RelayPad can keep a diagnostic report on your PC if you allow it on first run. Nothing is
@@ -108,7 +116,8 @@ uploaded.
 From **Settings → Apps → Installed apps** in Windows. The uninstaller removes the app and its
 shortcuts, shows again any controller it hid, and can delete its settings, logs and profiles
 too. ViGEmBus and HidHide stay installed; remove them first from **Settings → Drivers** in
-RelayPad if you no longer want them.
+RelayPad if you no longer want them. On Linux, choose **Remove** under controller access in
+**Settings → Drivers**, then delete the AppImage.
 
 ## Help and ideas
 
@@ -117,7 +126,7 @@ closed unexpectedly or logged an error, **Report on GitHub** in the app opens a 
 issue with serial numbers and Bluetooth addresses hidden.
 
 Something not working, or a feature you want? [Open an issue](https://github.com/ElegantCatterpillar/RelayPad/issues)
-and tell us your controller, your Windows version, and whether you use USB or Bluetooth.
+and tell us your controller, your Windows or Linux version, and whether you use USB or Bluetooth.
 
 What's new: [changelog](CHANGELOG.md) · What's next: [roadmap](ROADMAP.md)
 
@@ -130,7 +139,7 @@ exactly three things:
 - **The controllers still missing,** bought and tested by hand so they work natively in
   RelayPad: the Joy-Con (L) and (R) alone or as a pair, the NES Joy-Con, the Nintendo Switch
   Online GameCube Controller, and the Super Nintendo, Nintendo 64 and SEGA Genesis controllers.
-- **Linux, then macOS:** the same controllers on more computers.
+- **macOS:** the same controllers on more computers.
 - **A driver of its own:** today games see the controller through ViGEmBus and HidHide, two
   drivers from other projects, and ViGEmBus is no longer developed. RelayPad's own driver
   removes that dependency.

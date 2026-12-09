@@ -9,7 +9,7 @@ real, y tus [ideas](https://github.com/ElegantCatterpillar/RelayPad/issues) ayud
 orden.
 
 Lo que ya salió: el [registro de cambios](CHANGELOG.md). ¿Quieres acelerarlo? [Apoya a RelayPad](README.md#apoya-a-relaypad):
-el apoyo compra los controles de abajo y paga Linux, macOS y un controlador propio de RelayPad.
+el apoyo compra los controles de abajo y paga macOS y un controlador propio de RelayPad.
 
 ✅ funciona · 🧪 hecho, en pruebas con hardware · 🔜 lo siguiente · ⬜ planeado · 🔍 en estudio ·
 ❌ la plataforma no lo permite · — el control no tiene ese hardware
@@ -19,8 +19,8 @@ el apoyo compra los controles de abajo y paga Linux, macOS y un controlador prop
 | Plataforma | Estado | Qué esperar |
 |---|---|---|
 | Windows 10 y 11 | ✅ Disponible | Los juegos ven un control de Xbox 360 o DualShock 4. |
-| Linux | 🔜 Lo siguiente | Los mismos controles, presentados a los juegos como un control estándar. |
-| macOS | ⬜ Planeado, después de Linux | Necesita un permiso de Apple que todavía tenemos que obtener. |
+| Linux | ✅ Disponible | Los juegos ven un control de Xbox 360. Ubuntu 22.04 o más nuevo, de 64 bits. |
+| macOS | ⬜ Planeado | Necesita un permiso de Apple que todavía tenemos que obtener. |
 | Android | ⬜ Planeado, más adelante | Una app que conecta los controles de Switch 2, que Android no puede emparejar por sí solo, y se los ofrece a tus juegos. Necesitará Shizuku, una app auxiliar gratuita; sin root. |
 | iOS y iPadOS | ⬜ Planeado, como app de apoyo | iOS no permite que una app ofrezca un control a otros juegos, así que ahí RelayPad no puede hacer que tus juegos vean el control. La app servirá para cuidar tus controles de Switch 2. |
 
@@ -28,17 +28,17 @@ el apoyo compra los controles de abajo y paga Linux, macOS y un controlador prop
 
 | Función | Windows | Linux | macOS | Android | iOS y iPadOS |
 |---|---|---|---|---|---|
-| Jugar tus juegos con el control | ✅ | ⬜ | ⬜ | ⬜ | ❌ |
-| Movimiento y vibración en los juegos | ✅ | ⬜ | ⬜ | ⬜ | ❌ |
-| Perfiles: reasignación, turbo, macros, curvas de los sticks, apuntado con giroscopio | ✅ | ⬜ | ⬜ | ⬜ | ❌ |
-| Varios jugadores a la vez, cada uno con su control | ✅ | ⬜ | ⬜ | ⬜ | ❌ |
-| Conectar por Bluetooth | ✅ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Conectar con cable USB | ✅ | ⬜ | ⬜ | 🔍 | ❌ iPhone · 🔍 iPad |
-| Estado y nivel de batería | ✅ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Probar botones, sticks y movimiento | ✅ | ⬜ | ⬜ | ⬜ | ⬜ |
-| Calibración de los sticks | ✅ | ⬜ | ⬜ | ⬜ | 🔍 |
-| LEDs de jugador | ✅ | ⬜ | ⬜ | ⬜ | ⬜ |
-| NFC: leer amiibo con el control | ✅ | ⬜ | ⬜ | ⬜ | 🔍 |
+| Jugar tus juegos con el control | ✅ | ✅ | ⬜ | ⬜ | ❌ |
+| Movimiento y vibración en los juegos | ✅ | ✅ | ⬜ | ⬜ | ❌ |
+| Perfiles: reasignación, turbo, macros, curvas de los sticks, apuntado con giroscopio | ✅ | ✅ | ⬜ | ⬜ | ❌ |
+| Varios jugadores a la vez, cada uno con su control | ✅ | ✅ | ⬜ | ⬜ | ❌ |
+| Conectar por Bluetooth | ✅ | ✅ | ⬜ | ⬜ | ⬜ |
+| Conectar con cable USB | ✅ | ✅ | ⬜ | 🔍 | ❌ iPhone · 🔍 iPad |
+| Estado y nivel de batería | ✅ | ✅ | ⬜ | ⬜ | ⬜ |
+| Probar botones, sticks y movimiento | ✅ | ✅ | ⬜ | ⬜ | ⬜ |
+| Calibración de los sticks | ✅ | ✅ | ⬜ | ⬜ | 🔍 |
+| LEDs de jugador | ✅ | ✅ | ⬜ | ⬜ | ⬜ |
+| NFC: leer amiibo con el control | ✅ | ✅ | ⬜ | ⬜ | 🔍 |
 
 ### Qué hará y qué no hará la app de iOS y iPadOS
 
@@ -62,8 +62,8 @@ ver los juegos.
 **Todavía en estudio:** el cable USB en un iPad, leer amiibo con controles de Switch 2 en iOS y
 iPadOS, y la calibración de los sticks.
 
-La columna de Windows dice lo que la app hace hoy; qué control tiene cada función se lista
-abajo. Las demás plataformas tendrán su propio detalle conforme lleguen.
+Las columnas de Windows y Linux dicen lo que la app hace hoy; qué control tiene cada función se
+lista abajo. Las demás plataformas tendrán su propio detalle conforme lleguen.
 
 ## Controles de Switch 2
 
@@ -128,7 +128,7 @@ abajo. Las demás plataformas tendrán su propio detalle conforme lleguen.
 
 | Función | Estado | Notas |
 |---|---|---|
-| Bluetooth | ✅ | Se empareja desde la configuración de Bluetooth de Windows, que se abre desde la app. |
+| Bluetooth | ✅ | Se empareja solo al conectarlo con el cable (en Linux, solo sin el controlador hid-nintendo del kernel), o emparéjalo desde la configuración de Bluetooth del sistema. |
 | Cable USB | ✅ | |
 | Botones, sticks y gatillos | ✅ | |
 | Movimiento (giroscopio y acelerómetro) | ✅ | |
