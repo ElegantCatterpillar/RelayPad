@@ -11,6 +11,34 @@ change behavior).
 Each version's section is also the body of its GitHub release, so it is written for players,
 not for developers.
 
+## [1.1.0] - 2026-12-10
+
+### Added
+
+- **DualShock 4 on Linux.** A profile set to DualShock 4 now gives games a PlayStation
+  controller on Linux too, run by Linux's own PlayStation driver, with rumble. After updating,
+  press **Update** on the notice at the top of the window once, so controller access covers it.
+- **What's new, in your language.** When an update is available, the window shows what it
+  brings, in the language you use RelayPad in, with an **Install** button. After it installs,
+  the window tells you which version you are on and what changed. Close either notice with its
+  **✕**.
+- **Controller access notice on Linux.** When an update needs new controller access, RelayPad
+  says so once with a notification and keeps an **Update** button at the top of the window
+  until it is done.
+
+### Changed
+
+- **A simpler profile menu.** Each profile sits on one line, with a download button that saves it
+  as a `.repad` file, and the menu shows the controller's full serial. **Import profiles** adds
+  one or more files.
+
+### Fixed
+
+- Changing a profile's pad type (Xbox 360 or DualShock 4) in the profile editor and saving now
+  switches the pad games see right away, without reconnecting the controller.
+- The Windows installer and uninstaller show the RelayPad icon instead of the generic
+  installer one.
+
 ## [1.0.0] - 2026-12-05
 
 The Linux release. RelayPad now runs on Linux as well as Windows, with the same controllers and

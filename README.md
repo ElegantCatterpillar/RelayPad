@@ -58,8 +58,8 @@ setup, no extra tools.
 **Coming next:** the original Joy-Con (L), (R) and NES Joy-Con. The
 [roadmap](ROADMAP.md) has the rest of the Switch family.
 
-**Other systems:** RelayPad runs on Windows and Linux. On Linux, games see an Xbox 360
-controller. macOS and Android are planned; the [roadmap](ROADMAP.md) has the details.
+**Other systems:** RelayPad runs on Windows and Linux, with the same Xbox 360 or DualShock 4
+controller on both. macOS and Android are planned; the [roadmap](ROADMAP.md) has the details.
 
 ## Get started in 3 steps
 
@@ -92,7 +92,7 @@ VirusTotal scan.
 
 **Which games work?**
 Any game that supports an Xbox 360 or DualShock 4 controller, which covers almost every PC game
-with gamepad support, on Steam or anywhere else. On Linux, games see an Xbox 360 controller.
+with gamepad support, on Steam or anywhere else, on Windows and on Linux.
 
 **Do I need Bluetooth?**
 Not always. The Switch 2 Pro Controller and the Switch Pro Controller work over a USB cable.

@@ -18,7 +18,7 @@ it buys the controllers below and pays for macOS and RelayPad's own driver.
 | Platform | Status | What to expect |
 |---|---|---|
 | Windows 10 and 11 | ✅ Available | Games see an Xbox 360 or DualShock 4 controller. |
-| Linux | ✅ Available | Games see an Xbox 360 controller. Ubuntu 22.04 or newer, 64-bit. |
+| Linux | ✅ Available | Games see an Xbox 360 or DualShock 4 controller. Ubuntu 22.04 or newer, 64-bit. |
 | macOS | ⬜ Planned | Needs a permission from Apple that we still have to obtain. |
 | Android | ⬜ Planned, later | An app that connects Switch 2 controllers, which Android cannot pair on its own, and offers them to your games. It will need Shizuku, a free helper app; no root. |
 | iOS and iPadOS | ⬜ Planned, as a companion app | iOS does not let an app offer a controller to other games, so RelayPad cannot make your games see the controller there. The app will look after your Switch 2 controllers instead. |

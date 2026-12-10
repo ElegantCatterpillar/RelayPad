@@ -14,6 +14,34 @@ menor puede cambiar el comportamiento).
 La sección de cada versión también es el texto de su versión en GitHub, así que está escrita
 para jugadores, no para desarrolladores.
 
+## [1.1.0] - 2026-12-10
+
+### Agregado
+
+- **DualShock 4 en Linux.** Un perfil con DualShock 4 ahora les da a los juegos un control de
+  PlayStation también en Linux, manejado por el propio controlador de PlayStation de Linux y con
+  vibración. Después de actualizar, presiona una vez **Actualizar** en el aviso de arriba de la
+  ventana para que el acceso a los controles lo incluya.
+- **Novedades en tu idioma.** Cuando hay una actualización, la ventana muestra lo que trae, en
+  el idioma en que usas RelayPad, con un botón **Instalar**. Después de instalarse, la ventana
+  te dice en qué versión estás y qué cambió. Cierra cualquiera de los dos avisos con su **✕**.
+- **Aviso de acceso a los controles en Linux.** Cuando una actualización necesita un acceso
+  nuevo a los controles, RelayPad te avisa una vez con una notificación y deja un botón
+  **Actualizar** arriba de la ventana hasta que lo hagas.
+
+### Cambiado
+
+- **Un menú de perfiles más simple.** Cada perfil ocupa una línea, con un botón de descarga que
+  lo guarda como archivo `.repad`, y el menú muestra el número de serie completo del control.
+  **Importar perfiles** agrega uno o varios archivos.
+
+### Corregido
+
+- Cambiar el tipo de control (Xbox 360 o DualShock 4) de un perfil en el editor de perfiles y
+  guardar ahora cambia de inmediato el control que ven los juegos, sin reconectar el control.
+- El instalador y el desinstalador de Windows muestran el ícono de RelayPad en lugar del
+  genérico de instalador.
+
 ## [1.0.0] - 2026-12-05
 
 La versión de Linux. RelayPad ya funciona en Linux además de Windows, con los mismos controles y

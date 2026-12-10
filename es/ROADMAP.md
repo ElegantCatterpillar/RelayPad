@@ -19,7 +19,7 @@ el apoyo compra los controles de abajo y paga macOS y un controlador propio de R
 | Plataforma | Estado | Qué esperar |
 |---|---|---|
 | Windows 10 y 11 | ✅ Disponible | Los juegos ven un control de Xbox 360 o DualShock 4. |
-| Linux | ✅ Disponible | Los juegos ven un control de Xbox 360. Ubuntu 22.04 o más nuevo, de 64 bits. |
+| Linux | ✅ Disponible | Los juegos ven un control de Xbox 360 o DualShock 4. Ubuntu 22.04 o más nuevo, de 64 bits. |
 | macOS | ⬜ Planeado | Necesita un permiso de Apple que todavía tenemos que obtener. |
 | Android | ⬜ Planeado, más adelante | Una app que conecta los controles de Switch 2, que Android no puede emparejar por sí solo, y se los ofrece a tus juegos. Necesitará Shizuku, una app auxiliar gratuita; sin root. |
 | iOS y iPadOS | ⬜ Planeado, como app de apoyo | iOS no permite que una app ofrezca un control a otros juegos, así que ahí RelayPad no puede hacer que tus juegos vean el control. La app servirá para cuidar tus controles de Switch 2. |

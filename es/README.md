@@ -59,8 +59,8 @@ sin configurar cada juego, sin herramientas extra.
 **Lo que sigue:** los Joy-Con originales (L), (R) y los Joy-Con de NES. La
 [hoja de ruta](ROADMAP.md) tiene el resto de la familia Switch.
 
-**Otros sistemas:** RelayPad funciona en Windows y Linux. En Linux, los juegos ven un control
-de Xbox 360. macOS y Android están planeados; la [hoja de ruta](ROADMAP.md) tiene los detalles.
+**Otros sistemas:** RelayPad funciona en Windows y Linux, con el mismo control de Xbox 360 o
+DualShock 4 en los dos. macOS y Android están planeados; la [hoja de ruta](ROADMAP.md) tiene los detalles.
 
 ## Empieza en 3 pasos
 
@@ -93,8 +93,7 @@ versión muestra el SHA-256 del instalador y un análisis de VirusTotal.
 
 **¿Qué juegos funcionan?**
 Cualquier juego compatible con un control de Xbox 360 o DualShock 4, que son casi todos los
-juegos de PC con soporte para control, en Steam o donde sea. En Linux, los juegos ven un control
-de Xbox 360.
+juegos de PC con soporte para control, en Steam o donde sea, en Windows y en Linux.
 
 **¿Necesito Bluetooth?**
 No siempre. El Control Pro de Switch 2 y el Control Pro de Switch funcionan con cable USB. Los
