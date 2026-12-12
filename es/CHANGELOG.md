@@ -14,6 +14,37 @@ menor puede cambiar el comportamiento).
 La sección de cada versión también es el texto de su versión en GitHub, así que está escrita
 para jugadores, no para desarrolladores.
 
+## [1.1.2] - 2026-12-12
+
+### Agregado
+
+- **Ve todo lo que te perdiste al actualizar.** Si te saltaste algunas versiones, el panel de
+  actualización ahora muestra lo que trae cada una, de la más nueva a la más vieja, en lugar de
+  solo la última.
+
+### Corregido
+
+- La etiqueta **EN VIVO** y la frecuencia de reporte ahora van una línea arriba de los botones
+  que estás presionando, así que mantener varios botones ya no las mueve ni las tapa.
+
+## [1.1.1] - 2026-12-11
+
+### Agregado
+
+- **Un botón de actualización arriba de la ventana.** Cuando sale una versión nueva, se ilumina
+  un botón junto a Ajustes que muestra cómo avanza la descarga. Abre un panel con lo que trae la
+  versión y un botón **Instalar ahora**, para que no tengas que esperar a dejar de jugar.
+  RelayPad se reinicia y tus controles se desconectan un momento.
+
+### Cambiado
+
+- **Las actualizaciones tienen su propia página en Ajustes.** Busca actualizaciones, sigue la
+  descarga e instala desde **Ajustes › Actualizaciones**, donde también está **Instalar
+  actualizaciones automáticamente** (antes estaba en General). **Acerca de** conserva la
+  versión, los enlaces y los avisos legales.
+- Ya no aparecen los avisos de actualización arriba del control: el panel nuevo muestra lo que
+  trae una versión y, después de instalarla, en qué versión estás.
+
 ## [1.1.0] - 2026-12-10
 
 ### Agregado

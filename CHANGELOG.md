@@ -11,6 +11,35 @@ change behavior).
 Each version's section is also the body of its GitHub release, so it is written for players,
 not for developers.
 
+## [1.1.2] - 2026-12-12
+
+### Added
+
+- **See everything you missed when you update.** If you skipped a few versions, the update panel
+  now lists what each one brings, newest first, instead of only the latest.
+
+### Fixed
+
+- The **LIVE** label and the report rate now sit one line above the buttons you are pressing,
+  so holding several buttons no longer pushes them around or covers them.
+
+## [1.1.1] - 2026-12-11
+
+### Added
+
+- **An update button at the top of the window.** When a new version is out, a button next to
+  Settings lights up and shows the download as it goes. It opens a panel with what the version
+  brings and an **Install now** button, so you don't have to wait until you stop playing.
+  RelayPad restarts and your controllers drop for a moment.
+
+### Changed
+
+- **Updates have their own page in Settings.** Check for updates, follow the download and
+  install from **Settings › Updates**, which also holds **Install updates automatically** (it
+  used to be in General). **About** keeps the version, the links and the legal notices.
+- The update notices above the controller are gone: the new panel shows what a version brings,
+  and after it installs, which version you are on.
+
 ## [1.1.0] - 2026-12-10
 
 ### Added
