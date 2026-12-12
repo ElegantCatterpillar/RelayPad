@@ -10,7 +10,7 @@
 
 ## How it was made
 
-Generated for RelayPad with [ACE-Step 1.5](https://github.com/ace-step/ACE-Step), an
+Generated for RelayPad with [ACE-Step 1.5](https://github.com/ace-step/ACE-Step-1.5), an
 open music model released under the MIT license, using seed 11201. Three candidates were
 made; this one was chosen as the project's identity.
 
